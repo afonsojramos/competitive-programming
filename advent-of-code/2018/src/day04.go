@@ -43,9 +43,9 @@ func (g *guard) minuteMinMax() (min, n int) {
 	return maxMin, freqMax
 }
 
-func main() {
+func solveDay04(input string) {
 	// Part 1
-	lines := utils.ReadLines("day-04/4.input")
+	lines := utils.Lines(input)
 	sort.Strings(lines)
 	guards := make(map[int]guard)
 

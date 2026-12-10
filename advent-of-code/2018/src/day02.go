@@ -22,8 +22,8 @@ func compareRest(line string, lines []string) (bool, string) {
 	return false, ""
 }
 
-func main() {
-	lines := utils.ReadLines("day-02/2.input")
+func solveDay02(input string) {
+	lines := utils.Lines(input)
 	// Part 1
 	var doubles, triples int
 	for _, line := range lines {

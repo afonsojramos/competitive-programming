@@ -3,6 +3,10 @@
 
 ## **[Go Guide Me! 🏁](https://github.com/afonsojramos/advent-of-code-2018/blob/master/go-guide.md)** - small Golang guide made by me 👨‍💻 
 
+## Run a day
+
+Keep your puzzle files in `inputs/`. From `src`, run `go run . 1 ../inputs/day01.txt` with the day number and input path. Each day has one source file in `src/`, such as `day07.go`. Day 10 prints the candidate sky images.
+
 ## Advent of Code
 From the [Advent Of Code](https://adventofcode.com) page:
 

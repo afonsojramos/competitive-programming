@@ -1,9 +1,11 @@
 package main
 
-import "fmt"
-
-const nPlayers = 448
-const lastMarble = 71628 * 100
+import (
+	"fmt"
+	"log"
+	"strings"
+	"utils"
+)
 
 type marble struct {
 	number int
@@ -24,7 +26,14 @@ func insertAfter(mar *marble, number int) *marble {
 	return newMarble
 }
 
-func main() {
+func solveDay09(input string) {
+	var nPlayers, lastMarble int
+	game := strings.TrimSpace(input)
+	utils.Sscanf(game, "%d players; last marble is worth %d points", &nPlayers, &lastMarble)
+	if nPlayers < 1 || lastMarble < 0 {
+		log.Fatal("expected a positive player count and a nonnegative last marble")
+	}
+	lastMarble *= 100
 	scores := make([]int, nPlayers)
 	curr := &marble{0, nil, nil}
 	curr.next = curr

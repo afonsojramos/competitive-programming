@@ -20,8 +20,7 @@ func (s runes) Less(i, j int) bool {
 	return s[i] < s[j]
 }
 
-func main() {
-	lines := utils.ReadLines("day-07/7.input")
+func stepDependencies(lines []string) (map[rune][]rune, map[rune]int, []rune) {
 	requirements := make(map[rune][]rune)
 	nTasks := make(map[rune]int)
 
@@ -40,6 +39,35 @@ func main() {
 		}
 	}
 
+	return requirements, nTasks, done
+}
+
+func solveDay07(input string) {
+	lines := utils.Lines(input)
+	printStepOrder(lines)
+	printWorkerSchedule(lines)
+}
+
+func printStepOrder(lines []string) {
+	requirements, nTasks, done := stepDependencies(lines)
+	order := ""
+	for len(done) > 0 {
+		sort.Sort(runes(done))
+		todo := done[0]
+		done = done[1:]
+		order = order + string(todo)
+		for _, nextRequirement := range requirements[todo] {
+			nTasks[nextRequirement] = nTasks[nextRequirement] - 1
+			if nTasks[nextRequirement] == 0 {
+				done = append(done, nextRequirement)
+			}
+		}
+	}
+	fmt.Println(order)
+}
+
+func printWorkerSchedule(lines []string) {
+	requirements, nTasks, done := stepDependencies(lines)
 	ElfsTasks := []rune{'.', '.', '.', '.', '.'}
 	ElfsTaskTimeLeft := []int{0, 0, 0, 0, 0}
 	order := ""
@@ -68,15 +96,9 @@ func main() {
 			}
 		}
 		for len(done) > 0 && workingElfs < len(ElfsTaskTimeLeft) {
-			temp := make([]rune, len(done))
-			copy(temp, done)
-			sort.Sort(runes(temp))
-			todo := temp[0]
-			for i := 0; i < len(done); i++ {
-				if done[i] == todo {
-					done = append(done[:i], done[i+1:]...)
-				}
-			}
+			sort.Sort(runes(done))
+			todo := done[0]
+			done = done[1:]
 			order = order + string(todo)
 			for n := range ElfsTaskTimeLeft {
 				if ElfsTasks[n] == '.' {

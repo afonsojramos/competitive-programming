@@ -4,12 +4,12 @@ import (
 	"bufio"
 	"fmt"
 	"math"
-	"os"
 	"regexp"
 	"strconv"
+	"strings"
 )
 
-//Str2Int converts a string to an int and handles errors
+// Str2Int converts a string to an int and handles errors
 func Str2Int(str string) int {
 	i, err := strconv.Atoi(str)
 	Check(err)
@@ -23,14 +23,10 @@ func Check(e error) {
 	}
 }
 
-// ReadLines reads a file and creates an array of strings with it
-func ReadLines(path string) []string {
-	file, err := os.Open(path)
-	Check(err)
-	defer file.Close()
-
+// Lines splits puzzle input into lines using Go's standard line-ending rules.
+func Lines(input string) []string {
 	var lines []string
-	scanner := bufio.NewScanner(file)
+	scanner := bufio.NewScanner(strings.NewReader(input))
 	for scanner.Scan() {
 		lines = append(lines, scanner.Text())
 	}

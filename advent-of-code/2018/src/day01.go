@@ -5,9 +5,9 @@ import (
 	"utils"
 )
 
-func main() {
+func solveDay01(input string) {
 	// Part 1
-	dat := utils.ReadLines("day-01/1.input")
+	dat := utils.Lines(input)
 	nums := utils.IntList(dat)
 	fmt.Println(utils.IntSum(nums))
 
