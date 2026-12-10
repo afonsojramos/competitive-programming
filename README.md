@@ -1,25 +1,21 @@
-# Competitive Programming
+# Competitive programming
 
-Collection of all the competitive programming competitions I partook in.
+My solutions to programming puzzles, written in a mix of languages and styles.
 
-> 💻 emoji points to the respective code folder.
+## [Advent of Code](advent-of-code/)
 
-### [CS Academy](https://csacademy.com/) [💻](https://github.com/afonsojramos/competitive-programming/tree/master/csacademy) /[SpOJ](https://www.spoj.com/) [💻](https://github.com/afonsojramos/competitive-programming/tree/master/spoj) /[Hacker Rank](https://www.hackerrank.com/) [💻](https://github.com/afonsojramos/competitive-programming/tree/master/hacker-rank)
+The only Advent calendar I pay attention to. I try a different language each year.
 
-Collections of C++ exercises, as these platforms evaluate performance, therefore the language's powerful Standard Library proves highly useful.
+- [2026 · Gleam](advent-of-code/2026/)
+- [2025 · Swift](advent-of-code/2025/)
+- [2020 · Rust](advent-of-code/2020/)
+- [2019 · TypeScript](advent-of-code/2019/)
+- [2018 · Go](advent-of-code/2018/)
 
-### [Hash Code](https://codingcompetitions.withgoogle.com/hashcode/) [💻](https://github.com/afonsojramos/competitive-programming/tree/master/hash-code)
+[Restore your puzzle inputs](advent-of-code/README.md#restore-your-puzzle-inputs), then follow the run command in the year's README.
 
-Google's Hash Code is a team programming competition for both students and professionals around the world.
+## Other collections
 
-### [CSSBattle](https://cssbattle.dev) [💻](https://github.com/afonsojramos/competitive-programming/tree/master/css-battle)
-
-Fun website to train CSS skills, however, do not expect to use these on your day-to-day CSS, as correctness is not required, and the real purpose is minification. These are mostly one-liners, and I might not explain all problems, just the ones that are mainly optimization.
-
-### [Advent of Code](https://adventofcode.com/) [💻](https://github.com/afonsojramos/competitive-programming/tree/master/advent-of-code)
-
-The only Advent calendar I pay attention to. Every year I try a different language, but I don't promise to finish it as sometimes the time restraints are just too tight.
-
-## About
-
-The solutions implemented are my own. They are often a product of quick thinking and coding. The objective will always be to have overfitted code for each challenge as quickly and efficiently as possible; therefore, code quality will not be the main focus. However, I intend to have clean solutions that can be interpreted by someone other than me. 
+- [Google Hash Code](hash-code/) includes solutions for streaming videos and scheduling self-driving rides.
+- [CSSBattle](css-battle/) is where I recreate target images in as few characters as I can.
+- My C++ practice problems come from [CS Academy](csacademy/), [HackerRank](hacker-rank/), and [SPOJ](spoj/).
