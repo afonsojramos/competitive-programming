@@ -24,10 +24,11 @@
         "typescript": "^3.9.7"
     },
     "scripts": {
-        "test": "jest --env=node --colors --detectOpenHandles",
+        "start": "ts-node src/aoc.ts",
+        "test": "ts-node src/solutions.test.ts",
         "ts": "ts-node",
         "tsc": "tsc",
-        "lint": "eslint *.ts"
+        "lint": "eslint 'src/**/*.ts'"
     },
     "repository": {
         "type": "git",
