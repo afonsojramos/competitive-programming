@@ -92,8 +92,13 @@ print("Example Part 1: \(solvePart1(example))") // Should be 3
 print("Example Part 2: \(solvePart2(example))") // Should be 14
 
 // Read actual input
-let inputPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "input.txt"
+let inputPath = CommandLine.arguments.dropFirst().first
+    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .appendingPathComponent("../inputs/day05.txt").path
 if let input = try? String(contentsOfFile: inputPath, encoding: .utf8) {
     print("Part 1: \(solvePart1(input))")
     print("Part 2: \(solvePart2(input))")
+} else if CommandLine.arguments.count > 1 {
+    FileHandle.standardError.write(Data("Could not read \(inputPath) as UTF-8.\n".utf8))
+    exit(1)
 }

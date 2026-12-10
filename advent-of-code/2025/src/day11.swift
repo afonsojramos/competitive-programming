@@ -1,7 +1,13 @@
 import Foundation
 
-let input = try! String(contentsOfFile: "advent-of-code/2025/day-11.txt", encoding: .utf8)
-    .trimmingCharacters(in: .whitespacesAndNewlines)
+let inputPath = CommandLine.arguments.dropFirst().first
+    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .appendingPathComponent("../inputs/day11.txt").path
+guard let text = try? String(contentsOfFile: inputPath, encoding: .utf8) else {
+    FileHandle.standardError.write(Data("Could not read \(inputPath) as UTF-8.\n".utf8))
+    exit(1)
+}
+let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
 
 // Parse the graph
 var graph: [String: [String]] = [:]
