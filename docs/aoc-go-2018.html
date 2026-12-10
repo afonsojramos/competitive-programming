@@ -910,7 +910,7 @@ func main() {
 class: middle
 For the statement `pos.Scale(10)`, even though `pos` is a value and not a pointer, the method with the pointer receiver is called automatically because Go interprets the statement `pos.Scale(10)` as a theoretical `(&pos).Scale(10)` since the Scale method has a pointer receiver.
 
-Pointer receivers are extremely useful! Check out my first usages of it Advent of Code's [Day 4 Solution](https://github.com/afonsojramos/advent-of-code-2018/blob/master/src/day-04/4.go)/[Day 13 Solution](https://github.com/afonsojramos/advent-of-code-2018/tree/master/src/day-13/13.go)! But basically, it allows the method to modify the value that its receiver points to and it avoids copying the value on each method call (very nice in terms of efficiency, especially with big structs).
+Pointer receivers are extremely useful! Check out my first usages of it Advent of Code's [Day 4 Solution](https://github.com/afonsojramos/competitive-programming/blob/master/advent-of-code/2018/src/day04.go)/[Day 13 Solution](https://github.com/afonsojramos/competitive-programming/blob/master/advent-of-code/2018/src/day13.go)! But basically, it allows the method to modify the value that its receiver points to and it avoids copying the value on each method call (very nice in terms of efficiency, especially with big structs).
 
 [⬆ Back to the top!](#3)
 
@@ -1218,9 +1218,9 @@ v  |  |  |  |
 
 First, the top cart moves. It is facing down (v), so it moves down one square. Second, the bottom cart moves. It is facing up (^), so it moves up one square. Because all carts have moved, the first tick ends. Then, the process repeats, starting with the first cart. The first cart moves down, then the second cart moves up - right into the first cart, colliding with it! (The location of the crash is marked with an X.) This ends the second and last tick.
 
-Now, try to find the first collision on the following [input](https://github.com/afonsojramos/advent-of-code-2018/blob/master/src/day-13/13.input).
+Now, try to find the first collision on the following [input](https://adventofcode.com/2018/day/13/input).
 
-You may find the solution [here](https://github.com/afonsojramos/advent-of-code-2018/blob/master/src/day-13/13.go), but only look at it if you really need to! 
+You may find the solution [here](https://github.com/afonsojramos/competitive-programming/blob/master/advent-of-code/2018/src/day13.go), but only look at it if you really need to!
 
 Try to find a different way of solving this problem!
 

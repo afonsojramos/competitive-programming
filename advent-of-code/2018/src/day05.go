@@ -26,9 +26,9 @@ func reactPoly(chars []byte) []byte {
 	return chars
 }
 
-func main() {
+func solveDay05(input string) {
 	// Part 1
-	line := utils.ReadLines("day-05/5.input")
+	line := utils.Lines(input)
 	chars := []byte(line[0])
 	fmt.Println(len(reactPoly(chars)))
 

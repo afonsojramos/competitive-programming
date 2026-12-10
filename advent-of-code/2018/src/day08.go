@@ -63,8 +63,8 @@ func getLength(node node) int {
 	return length
 }
 
-func main() {
-	line := utils.ReadLines("day-08/8.input")[0]
+func solveDay08(input string) {
+	line := utils.Lines(input)[0]
 	split := utils.RegSplit(line, " ")
 	node := getNode(0, split)
 

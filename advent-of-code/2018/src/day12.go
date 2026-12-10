@@ -23,9 +23,9 @@ func getPlants(pots string, index int) string {
 	}
 }
 
-func main() {
+func solveDay12(input string) {
 	// Part 1
-	lines := utils.ReadLines("day-12/12.input")
+	lines := utils.Lines(input)
 
 	pots := utils.RegSplit(lines[0], ": ")[1]
 	rules := make(map[string]string)

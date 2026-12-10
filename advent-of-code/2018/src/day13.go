@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"sort"
 	"utils"
 )
 
@@ -10,8 +11,6 @@ var left, up, right, down = 0, 1, 2, 3
 type cart struct {
 	x, y, dir, turn int
 }
-
-var carts []cart
 
 func (c *cart) move() {
 	switch c.dir {
@@ -69,9 +68,10 @@ func (c *cart) tick(grid [][]byte) {
 	}
 }
 
-func main() {
+func solveDay13(input string) {
 	// Part 1
-	lines := utils.ReadLines("day-13/13.input")
+	lines := utils.Lines(input)
+	var carts []cart
 	grid := make([][]byte, len(lines))
 	for i := range grid {
 		grid[i] = []byte(lines[i])
@@ -95,9 +95,19 @@ func main() {
 	fmt.Print(len(carts))
 	crashX, crashY := 0, 0
 
-	for len(carts) != 1 {
+	haveCrash := false
+	for len(carts) > 1 {
+		sort.Slice(carts, func(i, j int) bool {
+			if carts[i].y != carts[j].y {
+				return carts[i].y < carts[j].y
+			}
+			return carts[i].x < carts[j].x
+		})
 		crashed := make([]bool, len(carts))
 		for i := range carts {
+			if crashed[i] {
+				continue
+			}
 			fmt.Println(carts[i], i)
 			carts[i].tick(grid)
 
@@ -109,7 +119,8 @@ func main() {
 					crashed[i] = true
 					crashed[j] = true
 
-					if crashX == 0 || crashY == 0 { // First crash for Part 1
+					if !haveCrash {
+						haveCrash = true
 						crashX, crashY = c.x, c.y
 					}
 				}
@@ -127,8 +138,12 @@ func main() {
 	}
 
 	// Part 1
-	fmt.Printf("%d,%d\n", crashX, crashY)
+	if haveCrash {
+		fmt.Printf("%d,%d\n", crashX, crashY)
+	}
 
 	// Part 2
-	fmt.Printf("%d,%d\n", carts[0].x, carts[0].y)
+	if len(carts) == 1 {
+		fmt.Printf("%d,%d\n", carts[0].x, carts[0].y)
+	}
 }
