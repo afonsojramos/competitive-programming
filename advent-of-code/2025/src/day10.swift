@@ -375,8 +375,13 @@ print("Example 3 Part 2: \(minPressesPart2(parseMachine(example3)))") // Should 
 let examples = "\(example1)\n\(example2)\n\(example3)"
 print("Examples Part 2: \(solvePart2(examples))") // Should be 33
 
-let inputPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "day-10.txt"
+let inputPath = CommandLine.arguments.dropFirst().first
+    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .appendingPathComponent("../inputs/day10.txt").path
 if let input = try? String(contentsOfFile: inputPath, encoding: .utf8) {
     print("Part 1: \(solvePart1(input))")
     print("Part 2: \(solvePart2(input))")
+} else if CommandLine.arguments.count > 1 {
+    FileHandle.standardError.write(Data("Could not read \(inputPath) as UTF-8.\n".utf8))
+    exit(1)
 }
