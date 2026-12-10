@@ -1,6 +1,7 @@
 import argv
 import day01
 import day02
+import day03
 import gleam/int
 import gleam/io
 import simplifile
@@ -9,7 +10,8 @@ pub fn main() -> Nil {
   let #(solve, path) = case argv.load().arguments {
     [path] | ["1", path] -> #(day01.solve, path)
     ["2", path] -> #(day02.solve, path)
-    _ -> panic as "Usage: gleam run -- <1|2> <input-file>"
+    ["3", path] -> #(day03.solve, path)
+    _ -> panic as "Usage: gleam run -- <1|2|3> <input-file>"
   }
   let input = case simplifile.read(path) {
     Ok(input) -> input
