@@ -6,6 +6,7 @@ import day04
 import day05
 import day06
 import day07
+import day08
 import gleam/function
 import gleam/int
 import gleam/io
@@ -22,7 +23,8 @@ pub fn main() -> Nil {
     ["5", path] -> run(path, day05.solve, number, number)
     ["6", path] -> run(path, day06.solve, number, text)
     ["7", path] -> run(path, day07.solve, text, text)
-    _ -> panic as "Usage: gleam run -- <1|2|3|4|5|6|7> <input-file>"
+    ["8", path] -> run(path, day08.solve, text, text)
+    _ -> panic as "Usage: gleam run -- <1|2|3|4|5|6|7|8> <input-file>"
   }
 }
 
